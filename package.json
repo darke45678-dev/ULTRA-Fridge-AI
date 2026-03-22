@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://L3X1911-cell.github.io/Ultimate-AI-Fridge-031901/",
+  "homepage": "https://darke45678-dev.github.io/ULTRA-Fridge-AI/",
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
