@@ -17,9 +17,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['apple-icon.png', 'vite.svg'],
       manifest: {
-        name: 'AI Fridge for LLM - Culinary Intelligence',
-        short_name: 'FridgeLLM',
-        description: 'AI-powered fridge management optimized for LLM integration and optimized vision performance.',
+        name: 'Kitchen AI Lite | 智慧廚房',
+        short_name: 'Kitchen AI',
+        description: '智慧冰箱管理 App：AI 辨識食材、推薦家常料理，支援 Google Drive 雲端備份。',
         theme_color: '#00ff88',
         background_color: '#0f2e24',
         display: 'standalone',
@@ -64,7 +64,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router'],
-          'ui-vendor': ['lucide-react', 'motion'],
+          'ui-vendor': ['lucide-react'],
+          'motion-vendor': ['framer-motion', 'motion'],
         },
       },
     },

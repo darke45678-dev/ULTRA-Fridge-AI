@@ -74,6 +74,11 @@ class LLMService {
         this.apiKeyIndex = 0;
     }
 
+    /** 是否已配置任何 API Key（環境變數或用戶自設）*/
+    hasApiKeys(): boolean {
+        return this.getApiKeys().length > 0;
+    }
+
     private getApiKeys(): string[] {
         // Prioritize custom keys entered via UI
         if (this.customApiKeys.length > 0) {
@@ -198,7 +203,7 @@ class LLMService {
             const data = await this.scheduledRequest((model) => ({
                 contents: [{ parts: [{ text: this.getRecipePrompt(request) }] }],
                 generationConfig: {
-                    temperature: 0.3,
+                    temperature: 0.0,
                     responseMimeType: "application/json"
                 }
             }));
@@ -253,15 +258,16 @@ class LLMService {
             }
         }
 
-        return `你是一位擅長傳統家常菜的資深主廚。
+        return `你是一位極度保守、堅持傳統做法的資深主廚。
 請根據用戶擁有的食材：${request.ingredients.join(", ")}，生成 3 個 JSON 格式的食譜建議。${dietaryInfo}
 
-規則：
-1. **風格**：必須是「家常菜」(Home-style)，避免法式精緻料理或過於複雜的創意料理。
-2. **食材限制**：盡可能只使用提供的食材。除了常見的基礎調味料（油、鹽、醬油、胡椒、糖、蒜、蔥）外，不可隨意添加其他需要額外購買的主菜或配料。
-3. **續航與替代**：如果必須使用到某些常用但用戶沒提到的食材（例如雞蛋、洋蔥），請在 \`substitutionTip\` 中說明替代方案。
-4. **零浪費智慧 (Zero-Waste)**：你必須針對這道食譜提供一個 \`sustainabilityTip\`，告訴用戶如何減少食材浪費（例如：剩餘菜梗可以熬湯、果皮可以除臭、如何延長食材保存等）。
-5. **輸出格式**：必須維持 JSON Array 格式。
+限制與規則（必須嚴格遵守）：
+1. **絕對禁止創意**：必須是極其普通、標準且常見的台灣家常菜或便當菜。嚴禁任何「創意」、「融合(Fusion)」、「特殊」或「新穎」的料理方式與調味。
+2. **不合理組合處理**：如果用戶給的食材組合在傳統常理上不適合放在同一道菜，請將它們分開做成不同的菜，或者直接給出最簡單的「清炒」或「水煮」方案。絕對不要發明新菜色。
+3. **食材限制**：只能使用提供的食材。除了極基本的調味料（油、鹽、醬油、胡椒、糖、蔥、薑、蒜）外，嚴禁添加任何其他主食、配菜或特殊香料。
+4. **續航與替代**：如果必須使用到某些常用但用戶沒提到的食材（例如雞蛋），請在 \`substitutionTip\` 中說明替代方案或省略的影響。
+5. **零浪費智慧 (Zero-Waste)**：你必須針對這道食譜提供一個 \`sustainabilityTip\`，告訴用戶如何減少食材浪費（例如：菜梗熬湯、果皮除臭等）。
+6. **輸出格式**：必須維持 JSON Array 格式。
 格式：[{name, time, difficulty, category, requiredIngredients, description, sustainabilityTip, substitutionTip, steps:[{title, description}], matchScore}]`;
     }
 

@@ -49,7 +49,7 @@ export function RecipeCard({ recipe, onClick, getCategoryLabel }: RecipeCardProp
                 <div className="flex flex-col gap-1 mb-2">
                     <div className="flex items-center justify-between mb-0.5">
                         <div className="bg-primary text-[#0f2e24] text-[6px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-widest">
-                            AI RECO
+                            {recipe.id?.startsWith("tw-") ? "LOCAL" : "AI RECO"}
                         </div>
                         <div className="text-white/30 text-[5px] font-black uppercase">
                             {getCategoryLabel(recipe.category)}

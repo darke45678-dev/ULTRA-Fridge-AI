@@ -1,186 +1,130 @@
-// 食譜數據結構定義
 export interface Recipe {
   id: string;
-  name: string; // 菜名
-  image: string; // 圖片連結
-  time: string; // 烹飪時間
-  difficulty: "easy" | "medium" | "hard"; // 難度
-  category: "vegetable" | "fruit" | "meat" | "mixed"; // 分類
-  requiredIngredients: string[]; // 必備食材
-  optionalIngredients: string[]; // 可選/推薦搭配食材
-  wasteReduction: string; // 減少浪費比例（Mockup 數據）
-  description: string; // 簡介
+  name: string;
+  image: string;
+  time: string;
+  difficulty: "easy" | "medium" | "hard";
+  category: "vegetable" | "fruit" | "meat" | "mixed" | "seafood";
+  requiredIngredients: string[];
+  optionalIngredients: string[];
+  wasteReduction: string;
+  description: string;
+  steps: { title: string; description: string }[];
 }
 
 export const recipeDatabase: Recipe[] = [
-  // Vegetable Recipes
-  {
-    id: "tomato-pasta",
-    name: "Zesty Tomato Pasta",
-    image: "https://images.unsplash.com/photo-1714385988516-85f063e4fcdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpdGFsaWFuJTIwcGFzdGElMjB0b21hdG8lMjBzYXVjZXxlbnwxfHx8fDE3NzI2MTIxODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "25 min",
-    difficulty: "easy",
-    category: "vegetable",
-    requiredIngredients: ["Tomatoes"],
-    optionalIngredients: ["Spinach", "Garlic", "Olive Oil"],
-    wasteReduction: "35%",
-    description: "Fresh tomato pasta with aromatic herbs",
-  },
-  {
-    id: "spinach-frittata",
-    name: "Spinach-Tomato Frittata",
-    image: "https://images.unsplash.com/photo-1766375884263-016cd780fa1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzcGluYWNoJTIwZnJpdHRhdGElMjBlZ2clMjBkaXNofGVufDF8fHx8MTc3MjYxMjE4NXww&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "20 min",
-    difficulty: "easy",
-    category: "vegetable",
-    requiredIngredients: ["Spinach", "Tomatoes"],
-    optionalIngredients: ["Cheese", "Onions"],
-    wasteReduction: "40%",
-    description: "Protein-packed vegetable frittata",
-  },
-  {
-    id: "mediterranean-salad",
-    name: "Mediterranean Harvest Salad",
-    image: "https://images.unsplash.com/photo-1769481614068-47cfb4d1f125?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtZWRpdGVycmFuZWFuJTIwc2FsYWQlMjBmcmVzaCUyMHZlZ2V0YWJsZXN8ZW58MXx8fHwxNzcyNjEyMTg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "15 min",
-    difficulty: "easy",
-    category: "vegetable",
-    requiredIngredients: ["Spinach", "Tomatoes"],
-    optionalIngredients: ["Cucumber", "Feta Cheese", "Olives"],
-    wasteReduction: "30%",
-    description: "Fresh and healthy Mediterranean bowl",
-  },
-  {
-    id: "veggie-stir-fry",
-    name: "Asian Vegetable Stir-Fry",
-    image: "https://images.unsplash.com/photo-1758979690131-11e2aa0b142b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2ZWdldGFibGUlMjBzdGlyJTIwZnJ5JTIwYXNpYW58ZW58MXx8fHwxNzcyNjAxOTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "18 min",
-    difficulty: "easy",
-    category: "vegetable",
-    requiredIngredients: ["Spinach", "Tomatoes", "Celery"],
-    optionalIngredients: ["Soy Sauce", "Ginger", "Garlic"],
-    wasteReduction: "45%",
-    description: "Quick and flavorful Asian-style stir-fry",
-  },
-  {
-    id: "roasted-vegetables",
-    name: "Roasted Vegetable Medley",
-    image: "https://images.unsplash.com/photo-1762773302175-7583d34b79ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyb2FzdGVkJTIwdmVnZXRhYmxlcyUyMGNvbG9yZnVsJTIwbWVkbGV5fGVufDF8fHx8MTc3MjYxMjE4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "35 min",
-    difficulty: "easy",
-    category: "vegetable",
-    requiredIngredients: ["Tomatoes"],
-    optionalIngredients: ["Bell Peppers", "Zucchini", "Olive Oil"],
-    wasteReduction: "38%",
-    description: "Colorful oven-roasted vegetables",
-  },
-
-  // Fruit Recipes
-  {
-    id: "fruit-salad",
-    name: "Rainbow Fruit Salad",
-    image: "https://images.unsplash.com/photo-1564093497595-593b96d80180?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmcnVpdCUyMHNhbGFkJTIwYm93bCUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MjYxNjUzNnww&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "10 min",
-    difficulty: "easy",
-    category: "fruit",
-    requiredIngredients: ["Apple", "Banana", "Orange"],
-    optionalIngredients: ["Honey", "Mint", "Berries"],
-    wasteReduction: "25%",
-    description: "Fresh and vibrant fruit medley",
-  },
-  {
-    id: "berry-smoothie",
-    name: "Berry Blast Smoothie Bowl",
-    image: "https://images.unsplash.com/photo-1588068403046-169c80c69938?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiZXJyeSUyMHNtb290aGllJTIwYm93bCUyMGZyZXNofGVufDF8fHx8MTc3MjYxNjUzNnww&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "8 min",
-    difficulty: "easy",
-    category: "fruit",
-    requiredIngredients: ["Banana", "Strawberry"],
-    optionalIngredients: ["Blueberry", "Yogurt", "Granola"],
-    wasteReduction: "30%",
-    description: "Nutritious and delicious smoothie bowl",
-  },
-
-  // Meat Recipes
-  {
-    id: "grilled-chicken",
-    name: "Herb Grilled Chicken",
-    image: "https://images.unsplash.com/photo-1753775290395-09e3cb0b6f70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncmlsbGVkJTIwY2hpY2tlbiUyMGJyZWFzdCUyMG1lYWx8ZW58MXx8fHwxNzcyNjE2NTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "30 min",
-    difficulty: "medium",
-    category: "meat",
-    requiredIngredients: ["Chicken"],
-    optionalIngredients: ["Rosemary", "Garlic", "Lemon"],
-    wasteReduction: "20%",
-    description: "Juicy herb-marinated grilled chicken",
-  },
-  {
-    id: "beef-stir-fry",
-    name: "Beef & Vegetable Stir-Fry",
-    image: "https://images.unsplash.com/photo-1760504526069-ff0f8bf6e4ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiZWVmJTIwc3RpciUyMGZyeSUyMHZlZ2V0YWJsZXN8ZW58MXx8fHwxNzcyNjE2NTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "25 min",
-    difficulty: "medium",
-    category: "meat",
-    requiredIngredients: ["Beef"],
-    optionalIngredients: ["Bell Peppers", "Onions", "Soy Sauce"],
-    wasteReduction: "28%",
-    description: "Savory beef with crisp vegetables",
-  },
-
-  // Mixed Recipes (Meat + Vegetables)
-  {
-    id: "roasted-chicken-veggies",
-    name: "Roasted Chicken & Garden Vegetables",
-    image: "https://images.unsplash.com/photo-1762631383362-bad467f94a8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyb2FzdGVkJTIwY2hpY2tlbiUyMHZlZ2V0YWJsZXMlMjBkaW5uZXJ8ZW58MXx8fHwxNzcyNjE2NTM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    time: "45 min",
-    difficulty: "medium",
-    category: "mixed",
-    requiredIngredients: ["Chicken", "Tomatoes"],
-    optionalIngredients: ["Spinach", "Carrots", "Potatoes"],
-    wasteReduction: "42%",
-    description: "Complete meal with protein and veggies",
-  },
+  {"id": "tw-0", "name": "滷肉飯", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "25 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat", "Rice"], "optionalIngredients": ["Garlic", "Soy Sauce", "Shallots"], "wasteReduction": "15%", "description": "正宗台味，肥而不膩的國民美食", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-1", "name": "三杯雞", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Garlic", "Ginger"], "optionalIngredients": ["Basil", "Soy Sauce", "Sesame Oil"], "wasteReduction": "16%", "description": "經典台式熱炒，塔香四溢", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-2", "name": "菜脯蛋", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Eggs", "Radish"], "optionalIngredients": ["Scallions", "Soy Sauce"], "wasteReduction": "17%", "description": "古早味家常菜，脆口開胃", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-3", "name": "蚵仔煎", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "15 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Oysters", "Eggs", "Cabbage"], "optionalIngredients": ["Starch", "Sweet Sauce"], "wasteReduction": "18%", "description": "夜市必吃經典，Q彈甜辣", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-4", "name": "蒼蠅頭", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Meat", "Chives"], "optionalIngredients": ["Black Beans", "Chili"], "wasteReduction": "19%", "description": "超下飯神器，韭菜花與肉燥的完美對話", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-5", "name": "鳳梨雞球", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Pineapple"], "optionalIngredients": ["Mayonnaise", "Starch"], "wasteReduction": "20%", "description": "酸甜爽口，大人小孩都喜愛", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-6", "name": "客家小炒", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Squid", "Celery"], "optionalIngredients": ["Tofu", "Garlic"], "wasteReduction": "21%", "description": "客家代表菜，鹹鮮香辣", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-7", "name": "薑絲大腸", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Ginger"], "optionalIngredients": ["Vinegar", "Chili"], "wasteReduction": "22%", "description": "酸勁十足，大腸脆彈有嚼勁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-8", "name": "麻油雞", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Ginger"], "optionalIngredients": ["Sesame Oil", "Rice Wine"], "wasteReduction": "23%", "description": "冬季滋補首選，香氣濃厚", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-9", "name": "糖醋排骨", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Vinegar", "Sugar", "Catchup"], "wasteReduction": "24%", "description": "酸甜適中，排骨酥軟", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-10", "name": "薑絲蛤蜊湯", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Clam", "Ginger"], "optionalIngredients": ["Scallions", "Rice Wine"], "wasteReduction": "25%", "description": "鮮美味濃，簡單而純粹", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-11", "name": "樹子蒸魚", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Fish"], "optionalIngredients": ["Cordia", "Ginger", "Scallions"], "wasteReduction": "26%", "description": "甘甜樹子襯托鮮魚美味", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-12", "name": "蔥爆牛肉", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat", "Scallions"], "optionalIngredients": ["Garlic", "Oyster Sauce"], "wasteReduction": "27%", "description": "大火快炒，鹹香誘人", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-13", "name": "番茄炒蛋", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Tomato", "Eggs"], "optionalIngredients": ["Scallions", "Sugar"], "wasteReduction": "28%", "description": "家家戶戶必備的溫馨便當菜", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-14", "name": "紅燒牛肉麵", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "60 min", "difficulty": "hard", "category": "meat", "requiredIngredients": ["Meat", "Noodles"], "optionalIngredients": ["Star Anise", "Chili Bean Source"], "wasteReduction": "29%", "description": "台灣之光，濃郁湯頭與軟嫩牛肉", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-15", "name": "清燉牛肉湯", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "50 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Ginger", "Radish"], "wasteReduction": "30%", "description": "甘醇鮮甜，品嚐牛肉原味", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-16", "name": "虱目魚粥", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Fish", "Rice"], "optionalIngredients": ["Ginger", "Celery"], "wasteReduction": "31%", "description": "台南道地早餐，營養滿分", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-17", "name": "蒜泥白肉", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat", "Garlic"], "optionalIngredients": ["Soy Sauce", "Ginger"], "wasteReduction": "32%", "description": "簡單川燙，蒜香濃郁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-18", "name": "螞蟻上樹", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Meat", "Vermicelli"], "optionalIngredients": ["Chili Bean Source", "Ginger"], "wasteReduction": "33%", "description": "吸飽肉湯的冬粉，口感豐富", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-19", "name": "塔香茄子", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "vegetable", "requiredIngredients": ["Eggplant"], "optionalIngredients": ["Basil", "Garlic", "Soy Sauce"], "wasteReduction": "34%", "description": "鮮豔紫紅搭配九層塔香", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-20", "name": "鹹酥雞", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Basil", "Garlic", "Pepper Salt"], "wasteReduction": "35%", "description": "台式宵夜霸主，香酥脆", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-21", "name": "蔥爆肉絲", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "12 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat", "Scallions"], "optionalIngredients": ["Garlic", "Soy Sauce"], "wasteReduction": "36%", "description": "家常快炒，美味又下飯", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-22", "name": "酸辣湯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Tofu", "Carrot", "Wood Ear"], "optionalIngredients": ["Vinegar", "Pepper"], "wasteReduction": "37%", "description": "料多實在，酸辣過癮", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-23", "name": "台式蛋餅", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "8 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Eggs", "Flour"], "optionalIngredients": ["Scallions", "Soy Sauce Paste"], "wasteReduction": "38%", "description": "台式經典早餐，餅皮Q彈", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-24", "name": "碗粿", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Rice Flour", "Meat"], "optionalIngredients": ["Dried Shrimp", "Soy Sauce Paste"], "wasteReduction": "39%", "description": "古早味點心，鹹香厚實", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-25", "name": "台式肉圓", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "35 min", "difficulty": "hard", "category": "meat", "requiredIngredients": ["Starch", "Meat", "Bamboo"], "optionalIngredients": ["Sweet Sauce"], "wasteReduction": "40%", "description": "特有的Q彈皮與紮實肉餡", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-26", "name": "蘿蔔糕", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Radish", "Rice Flour"], "optionalIngredients": ["Dried Shrimp", "Shallots"], "wasteReduction": "41%", "description": "外酥內嫩，傳統年節必備", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-27", "name": "台式炒米粉", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Vermicelli", "Meat", "Cabbage"], "optionalIngredients": ["Dried Shrimp", "Shallots"], "wasteReduction": "42%", "description": "料多味美，辦桌經典", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-28", "name": "清蒸臭豆腐", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "vegetable", "requiredIngredients": ["Stinky Tofu"], "optionalIngredients": ["Ginger", "Mushroom", "Chili"], "wasteReduction": "43%", "description": "聞起來奇臭，吃起來奇香", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-29", "name": "五更腸旺", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Intestine", "Duck Blood"], "optionalIngredients": ["Chili Bean Source", "Pickled Veg"], "wasteReduction": "44%", "description": "麻辣燙代表，開胃首選", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-30", "name": "豆豉鮮蚵", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Oysters"], "optionalIngredients": ["Black Beans", "Tofu", "Ginger"], "wasteReduction": "15%", "description": "鹹香豆豉襯透鮮蚵肥美", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-31", "name": "瓜仔肉", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "20 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat", "Pickled Cucumber"], "optionalIngredients": ["Garlic", "Soy Sauce"], "wasteReduction": "16%", "description": "古早味下飯菜，甘甜微鹹", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-32", "name": "白斬雞", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Ginger", "Chili Soy Sauce"], "wasteReduction": "17%", "description": "保留雞肉原汁原味，鮮嫩多汁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-33", "name": "三杯中卷", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Squid"], "optionalIngredients": ["Ginger", "Basil", "Sesame Oil"], "wasteReduction": "18%", "description": "熱炒必點，酒友最愛", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-34", "name": "四神湯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "50 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Intestine", "Herbs"], "optionalIngredients": ["Rice Wine"], "wasteReduction": "19%", "description": "養身暖胃，補而不燥", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-35", "name": "苦瓜排骨湯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Bitter Melon"], "optionalIngredients": ["Pineapple", "Ginger"], "wasteReduction": "20%", "description": "清熱解毒，湯頭甘醇", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-36", "name": "冬瓜蛤蜊湯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Clam", "Winter Melon"], "optionalIngredients": ["Ginger"], "wasteReduction": "21%", "description": "解暑聖品，清甜鮮美", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-37", "name": "薑母鴨", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "60 min", "difficulty": "hard", "category": "meat", "requiredIngredients": ["Meat", "Ginger"], "optionalIngredients": ["Sesame Oil", "Wine", "Tofu Cheese"], "wasteReduction": "22%", "description": "冬日進補，薑汁暖心", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-38", "name": "麻辣鴨血", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Duck Blood"], "optionalIngredients": ["Chili", "Peppercorn"], "wasteReduction": "23%", "description": "香辣滑嫩，入味至深", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-39", "name": "台式潤餅", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Flour Wrapper", "Cabbage", "Peanut Powder", "Meat"], "optionalIngredients": ["Bean Sprouts"], "wasteReduction": "24%", "description": "清爽大捲，口味層次豐富", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-40", "name": "蚵丸湯", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Oyster Balls", "Celery"], "optionalIngredients": ["Pepper"], "wasteReduction": "25%", "description": "清淡鮮美，口口紮實", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-41", "name": "鹽水雞", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Ginger", "Scallion", "Black Pepper"], "wasteReduction": "26%", "description": "街頭人氣小吃，鹹香有嚼勁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-42", "name": "台式香腸", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Garlic"], "wasteReduction": "27%", "description": "配生大蒜吃最道地", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-43", "name": "控肉飯", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "45 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Rice"], "optionalIngredients": ["Soy Sauce", "Sugar", "Star Anise"], "wasteReduction": "28%", "description": "Q彈豬皮與入口即化的五花肉", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-44", "name": "台式涼麵", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Noodles"], "optionalIngredients": ["Sesame Sauce", "Cucumber"], "wasteReduction": "29%", "description": "夏季人氣選，麻醬香濃", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-45", "name": "扁食湯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Meat Wrapper", "Celery"], "optionalIngredients": ["White Pepper"], "wasteReduction": "30%", "description": "皮薄餡多，湯頭清爽", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-46", "name": "燙高麗菜", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "5 min", "difficulty": "easy", "category": "vegetable", "requiredIngredients": ["Cabbage"], "optionalIngredients": ["Garlic", "Soy Sauce Paste"], "wasteReduction": "31%", "description": "健康首選，簡單調味", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-47", "name": "藥燉排骨", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "60 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Herbs"], "optionalIngredients": ["Rice Wine"], "wasteReduction": "32%", "description": "夜市藥膳王，溫潤滋補", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-48", "name": "油飯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Glutinous Rice", "Meat", "Mushroom"], "optionalIngredients": ["Dried Shrimp", "Shallots"], "wasteReduction": "33%", "description": "節慶盛典必備，口感軟Q", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-49", "name": "筒仔米糕", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Rice", "Meat"], "optionalIngredients": ["Sweet Sauce"], "wasteReduction": "34%", "description": "特製醬汁與熟糯米的結合", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-50", "name": "赤肉羹", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Bamboo"], "optionalIngredients": ["Egg", "Starch"], "wasteReduction": "35%", "description": "勾芡濃厚，肉質有嚼勁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-51", "name": "魚丸湯", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Fish Balls"], "optionalIngredients": ["Celery", "Pepper"], "wasteReduction": "36%", "description": "清脆多汁的魚丸配清爽湯頭", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-52", "name": "甜不辣", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Fish Paste"], "optionalIngredients": ["Miso Sauce"], "wasteReduction": "37%", "description": "台式關東煮，特色沾醬", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-53", "name": "淡水阿給", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Tofu", "Vermicelli"], "optionalIngredients": ["Sweet Sauce"], "wasteReduction": "38%", "description": "豆腐與冬粉的經典組合", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-54", "name": "鐵蛋", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "120 min", "difficulty": "hard", "category": "mixed", "requiredIngredients": ["Eggs"], "optionalIngredients": ["Soy Sauce", "Spices"], "wasteReduction": "39%", "description": "越嚼越香，蛋皮Q彈", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-55", "name": "魚脯飯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "5 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Fish Floss", "Rice"], "optionalIngredients": ["Pickled Radish"], "wasteReduction": "40%", "description": "簡單快速又不失鮮美的美味", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-56", "name": "炒高麗菜", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "8 min", "difficulty": "easy", "category": "vegetable", "requiredIngredients": ["Cabbage"], "optionalIngredients": ["Garlic", "Ginger"], "wasteReduction": "41%", "description": "最經典的家常青菜", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-57", "name": "蔥蔥雞", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Scallions"], "optionalIngredients": ["Garlic", "Ginger"], "wasteReduction": "42%", "description": "滿滿的蔥香與鮮嫩雞肉", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-58", "name": "清蒸檸檬魚", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Fish"], "optionalIngredients": ["Lemon", "Garlic", "Chili"], "wasteReduction": "43%", "description": "酸辣鮮香，台式修改口味", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-59", "name": "打拋豬", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Basil", "Garlic", "Chili"], "wasteReduction": "44%", "description": "超火熱下飯神菜", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-60", "name": "回鍋肉", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat", "Cabbage"], "optionalIngredients": ["Tofu", "Chili Bean Source"], "wasteReduction": "15%", "description": "台式風味改良，鹹香濃郁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-61", "name": "炸雞腿便當", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Pepper Salt"], "wasteReduction": "16%", "description": "上班族的午餐首選", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-62", "name": "滷味拼盤", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Eggs", "Tofu"], "optionalIngredients": ["Soy Sauce", "Star Anise"], "wasteReduction": "17%", "description": "下酒或配麵的最佳選擇", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-63", "name": "五味章魚", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Octopus"], "optionalIngredients": ["Ketchup", "Ginger", "Garlic", "Vinegar", "Sugar"], "wasteReduction": "18%", "description": "台式冷盤代表，酸甜鮮美", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-64", "name": "涼拌海蜇", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Jellyfish"], "optionalIngredients": ["Cucumber", "Sesame Oil"], "wasteReduction": "19%", "description": "開胃冷盤，爽脆口感", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-65", "name": "鳳梨苦瓜雞", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Pineapple", "Bitter Melon"], "optionalIngredients": ["Ginger"], "wasteReduction": "20%", "description": "經典台式煲湯，甘甜清熱", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-66", "name": "蛤蜊絲瓜", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Clam", "Silk Gourd"], "optionalIngredients": ["Ginger"], "wasteReduction": "21%", "description": "鮮甜多汁，老少咸宜", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-67", "name": "蒜香菠菜", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "6 min", "difficulty": "easy", "category": "vegetable", "requiredIngredients": ["Spinach"], "optionalIngredients": ["Garlic"], "wasteReduction": "22%", "description": "營養滿分，蒜香四溢", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-68", "name": "蝦仁炒蛋", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "10 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Shrimp", "Eggs"], "optionalIngredients": ["Scallions"], "wasteReduction": "23%", "description": "經典家常，鮮嫩美味", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-69", "name": "吻仔魚粥", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Rice", "Fish"], "optionalIngredients": ["Celery", "Ginger"], "wasteReduction": "24%", "description": "細嫩軟糯，老幼皆宜", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-70", "name": "生炒花枝", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Squid", "Bamboo"], "optionalIngredients": ["Vinegar", "Starch"], "wasteReduction": "25%", "description": "酸甜勾芡，夜市名菜", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-71", "name": "雞絲涼麵", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Noodles", "Meat"], "optionalIngredients": ["Sesame Sauce", "Cucumber"], "wasteReduction": "26%", "description": "夏季最清爽的一餐", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-72", "name": "牛肉捲餅", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Flour Wrapper"], "optionalIngredients": ["Scallion", "Sweet Bean Source"], "wasteReduction": "27%", "description": "紮實口感與濃郁醬香", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-73", "name": "小籠湯包", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "40 min", "difficulty": "hard", "category": "mixed", "requiredIngredients": ["Meat", "Flour Wrapper"], "optionalIngredients": ["Ginger", "Vinegar"], "wasteReduction": "28%", "description": "皮薄汁多，細膩入味", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-74", "name": "台式鍋貼", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Cabbage", "Flour Wrapper"], "optionalIngredients": ["Soy Sauce"], "wasteReduction": "29%", "description": "底部焦脆，內餡鮮多汁", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-75", "name": "高麗菜水餃", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Cabbage"], "optionalIngredients": ["Ginger", "Soy Sauce"], "wasteReduction": "30%", "description": "家家戶戶的冰箱必備品", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-76", "name": "珍珠丸子", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Rice"], "optionalIngredients": ["Mushroom"], "wasteReduction": "31%", "description": "糯米包裹肉球，圓潤可愛", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-77", "name": "翡翠羹", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "15 min", "difficulty": "medium", "category": "vegetable", "requiredIngredients": ["Spinach", "Tofu"], "optionalIngredients": ["Egg White", "Starch"], "wasteReduction": "32%", "description": "如翡翠般的碧綠色彩與清淡", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-78", "name": "蝦仁燒賣", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Shrimp", "Meat", "Flour Wrapper"], "optionalIngredients": ["Garlic"], "wasteReduction": "33%", "description": "口口紮實的鮮味", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-79", "name": "滷大腸", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "40 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Intestine"], "optionalIngredients": ["Soy Sauce", "Ginger"], "wasteReduction": "34%", "description": "入味至深，Q彈有勁", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-80", "name": "椒鹽排骨", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Garlic", "Chili", "Pepper Salt"], "wasteReduction": "35%", "description": "經典下酒菜，鹹香酥脆", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-81", "name": "台式紅燒魚", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Fish"], "optionalIngredients": ["Ginger", "Scallions", "Soy Sauce"], "wasteReduction": "36%", "description": "年節必備的年年有餘", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-82", "name": "紅糟肉", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "meat", "requiredIngredients": ["Meat"], "optionalIngredients": ["Red Yeast Rice"], "wasteReduction": "37%", "description": "色澤紅潤，獨特糟香", "steps": [{"title": "食材預處理", "description": "將肉類切塊並洗淨，薑蒜切片備用。"}, {"title": "爆香與拌炒", "description": "熱鍋入油，爆香辛香料後放入肉塊炒至變色。"}, {"title": "調味燉煮", "description": "加入醬油、糖與水分，中火悶煮至肉質軟嫩。"}]},
+  {"id": "tw-83", "name": "香腸炒飯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Rice", "Meat"], "optionalIngredients": ["Eggs", "Scallions"], "wasteReduction": "38%", "description": "台式香腸的甜味與米飯完美結合", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-84", "name": "鹹魚雞粒炒飯", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Rice", "Fish", "Meat"], "optionalIngredients": ["Eggs", "Scallions"], "wasteReduction": "39%", "description": "異國風情，台式呈現", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-85", "name": "皮蛋豆腐", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "5 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Tofu", "Eggs"], "optionalIngredients": ["Floss", "Soy Sauce Paste"], "wasteReduction": "40%", "description": "最速開胃冷盤", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-86", "name": "黃金泡菜", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "vegetable", "requiredIngredients": ["Cabbage"], "optionalIngredients": ["Carrot", "Garlic", "Vinegar"], "wasteReduction": "41%", "description": "酸脆甜，蒜香濃郁", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-87", "name": "蒜味花枝", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Squid"], "optionalIngredients": ["Garlic", "Ginger"], "wasteReduction": "42%", "description": "簡單烹調展現海鮮鮮甜", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-88", "name": "芹菜炒中卷", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "seafood", "requiredIngredients": ["Squid", "Celery"], "optionalIngredients": ["Ginger"], "wasteReduction": "43%", "description": "清爽配色，中卷Q彈", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-89", "name": "破布子蒸豆腐", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "vegetable", "requiredIngredients": ["Tofu"], "optionalIngredients": ["Cordia"], "wasteReduction": "44%", "description": "甘甜破布子與滑嫩豆腐", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-90", "name": "醬筍魚湯", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Fish"], "optionalIngredients": ["Bamboo", "Ginger"], "wasteReduction": "15%", "description": "醃漬筍子的鹹酸帶出鮮魚味", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-91", "name": "沙茶牛肉炒麵", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Meat", "Noodles"], "optionalIngredients": ["Satay Sauce"], "wasteReduction": "16%", "description": "獨特沙茶香氣，台式快炒靈魂", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-92", "name": "蚵仔酥", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "15 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Oysters"], "optionalIngredients": ["Pepper Salt", "Basil"], "wasteReduction": "17%", "description": "外酥裡嫩的海味精華", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-93", "name": "酥炸龍珠", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Squid"], "optionalIngredients": ["Garlic", "Peanut", "Chili"], "wasteReduction": "18%", "description": "熱炒店人氣王的下酒神菜", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-94", "name": "金沙豆腐", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Tofu", "Eggs"], "optionalIngredients": ["Garlic"], "wasteReduction": "19%", "description": "鹹蛋黃包裹著滑嫩雞蛋豆腐", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-95", "name": "金沙中卷", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Squid", "Eggs"], "optionalIngredients": ["Garlic"], "wasteReduction": "20%", "description": "經典金沙系列，海鮮版", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-96", "name": "糖醋魚片", "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1000", "time": "25 min", "difficulty": "medium", "category": "seafood", "requiredIngredients": ["Fish"], "optionalIngredients": ["Vinegar", "Sugar", "Ketchup"], "wasteReduction": "21%", "description": "老少咸宜的酸甜饗宴", "steps": [{"title": "清潔去腥", "description": "海鮮洗淨後瀝乾，可淋上少許米酒去腥。"}, {"title": "鎖住鮮味", "description": "大火快炒或清蒸，避免烹調時間過長導致肉質變老。"}, {"title": "提鮮調味", "description": "加入蔥絲與香油，提升海鮮天然鮮度。"}]},
+  {"id": "tw-97", "name": "白菜滷", "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000", "time": "30 min", "difficulty": "medium", "category": "vegetable", "requiredIngredients": ["Cabbage"], "optionalIngredients": ["Fried Pork", "Shrimp"], "wasteReduction": "22%", "description": "台灣辦桌與古早味的代表", "steps": [{"title": "清洗切段", "description": "蔬菜用清水沖洗乾淨，切成適當大小。"}, {"title": "蒜香快炒", "description": "爆香蒜末，加入蔬菜大火翻炒至呈現透亮感。"}, {"title": "保持脆度", "description": "加少許鹽調味後迅速起鍋，保持蔬菜爽脆顏色。"}]},
+  {"id": "tw-98", "name": "麻婆豆腐", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "15 min", "difficulty": "easy", "category": "mixed", "requiredIngredients": ["Tofu", "Meat"], "optionalIngredients": ["Chili Bean Source"], "wasteReduction": "23%", "description": "台式風味改良，微辣下飯", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-99", "name": "台式小火鍋", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Meat", "Cabbage"], "optionalIngredients": ["Corn", "Meat Balls"], "wasteReduction": "24%", "description": "獨享的美味，料多湯鮮", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
+  {"id": "tw-100", "name": "魚香茄子", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000", "time": "20 min", "difficulty": "medium", "category": "mixed", "requiredIngredients": ["Eggplant", "Meat"], "optionalIngredients": ["Garlic", "Ginger", "Chili"], "wasteReduction": "25%", "description": "香軟茄子與豐富肉末的完美結合", "steps": [{"title": "食材分類", "description": "將各項食材依易熟程度分類切好。"}, {"title": "順序入鍋", "description": "先炒肉類與耐煮食材，最後放入易熟蔬菜。"}, {"title": "最後拌勻", "description": "加入調味醬汁均勻拌炒，讓食材風味充分融合。"}]},
 ];
 
-// 智能食譜推薦算法
 export function getRecommendedRecipes(
   userIngredients: Array<{ name: string; quantity: number; category?: string }>
 ): Array<Recipe & { matchScore: number; matchedIngredients: string[] }> {
-
-  // 食材關鍵字定義，用於判斷用戶食材屬於哪一類
-  const categoriesMap = {
-    vegetables: ["Tomatoes", "Spinach", "Celery", "Lettuce", "Carrot", "Broccoli", "Cucumber", "Bell Pepper", "Onion", "Garlic"],
-    fruits: ["Apple", "Banana", "Orange", "Strawberry", "Blueberry", "Grape", "Mango", "Pineapple"],
-    meat: ["Chicken", "Beef", "Pork", "Fish", "Lamb"],
-  };
-
   const userIngredientNames = userIngredients.map(i => i.name.toLowerCase());
 
-  // 統計用戶手中的各類食材數量
-  const userCategoryCounts: Record<string, number> = {
-    vegetable: 0,
-    fruit: 0,
-    meat: 0,
-    mixed: 0,
-  };
-
-  userIngredients.forEach(ingredient => {
-    const name = ingredient.name.toLowerCase();
-    if (categoriesMap.vegetables.some(v => name.includes(v.toLowerCase()))) {
-      userCategoryCounts.vegetable++;
-    } else if (categoriesMap.fruits.some(f => name.includes(f.toLowerCase()))) {
-      userCategoryCounts.fruit++;
-    } else if (categoriesMap.meat.some(m => name.includes(m.toLowerCase()))) {
-      userCategoryCounts.meat++;
-    }
-  });
-
-  // 對數據庫中每道食譜進行評分
   const scoredRecipes = recipeDatabase.map(recipe => {
     let matchScore = 0;
     const matchedIngredients: string[] = [];
 
-    // 1. 比對「必要食材」：若匹配則加 40 分
     recipe.requiredIngredients.forEach(required => {
       if (userIngredientNames.some(ui =>
         ui.includes(required.toLowerCase()) || required.toLowerCase().includes(ui)
@@ -190,7 +134,6 @@ export function getRecommendedRecipes(
       }
     });
 
-    // 2. 比對「額外食材」：若匹配則加 10 分
     recipe.optionalIngredients.forEach(optional => {
       if (userIngredientNames.some(ui =>
         ui.includes(optional.toLowerCase()) || optional.toLowerCase().includes(ui)
@@ -200,16 +143,6 @@ export function getRecommendedRecipes(
       }
     });
 
-    // 3. 類別獎勵：若用戶手中食材與食譜類別一致，加 20 分
-    if (userCategoryCounts[recipe.category] > 0) {
-      matchScore += 20;
-    }
-
-    // 4. 複合菜餚獎勵：若食譜是肉菜結合 (mixed) 且用戶剛好有肉有菜，加 30 分
-    if (recipe.category === "mixed" && userCategoryCounts.meat > 0 && userCategoryCounts.vegetable > 0) {
-      matchScore += 30;
-    }
-
     return {
       ...recipe,
       matchScore,
@@ -217,9 +150,8 @@ export function getRecommendedRecipes(
     };
   });
 
-  // 排序並過濾：分數越高越前面，最多回傳 6 道推薦菜
   return scoredRecipes
     .filter(r => r.matchScore > 0)
     .sort((a, b) => b.matchScore - a.matchScore)
-    .slice(0, 6);
+    .slice(0, 40);
 }

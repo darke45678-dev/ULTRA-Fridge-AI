@@ -6,10 +6,12 @@ import { useIngredients } from "../services/IngredientContext";
 import { InventoryStats } from "../components/inventory_management/InventoryStats";
 import { AddEntryForm } from "../components/inventory_management/AddEntryForm";
 import { EditItemModal } from "../components/inventory_management/EditItemModal";
+import { llmService } from "../services/llmService";
+import { notificationService } from "../services/notificationService";
 
 export function Inventory() {
     const navigate = useNavigate();
-    const { scannedItems, addItem, updateQuantity, removeIngredient, selectedIds, toggleSelection, generateRecipe, updateItem, updateSettings, settings } = useIngredients();
+    const { scannedItems, addItem, updateQuantity, removeIngredient, selectedIds, toggleSelection, generateLocalRecipe, generateAIRecipe, updateItem, updateSettings, settings } = useIngredients();
     const [isGenerating, setIsGenerating] = useState(false);
     const [showForm, setShowForm] = useState(false);
     const [storageTab, setStorageTab] = useState<"fridge" | "freezer">("fridge");
@@ -128,12 +130,12 @@ export function Inventory() {
 
             </div>
 
-            <div className="px-4 mb-1.5 cursor-pointer">
+            <div className="px-4 mb-2 grid grid-cols-2 gap-3">
                 <button
                     onClick={async () => {
                         setIsGenerating(true);
                         try {
-                            await generateRecipe();
+                            await generateLocalRecipe();
                             navigate("/recipes");
                         } catch (e: any) {
                             alert(e.message);
@@ -142,10 +144,28 @@ export function Inventory() {
                         }
                     }}
                     disabled={isGenerating || selectedIds.length === 0}
-                    className={`w-full ${storageTab === 'fridge' ? 'bg-primary shadow-[0_15px_50px_var(--primary-glow)]' : 'bg-blue-400 shadow-[0_15px_50px_rgba(96,165,250,0.3)]'} text-black py-4 rounded-full font-black text-[0.75rem] uppercase tracking-widest disabled:opacity-50 transition-all hover:scale-[1.02] hover:translate-y-[-2px] active:scale-[0.98] flex items-center justify-center gap-2.5`}
+                    className={`w-full bg-[#1a4d3d] border border-white/10 text-primary py-4 rounded-full font-black text-[0.7rem] uppercase tracking-wider disabled:opacity-50 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2`}
                 >
-                    {isGenerating ? <Loader2 style={{ width: '1.2rem', height: '1.2rem' }} className="animate-spin relative z-10" /> : <Sparkles style={{ width: '1.2rem', height: '1.2rem' }} className="relative z-10" />}
-                    <span className="relative z-10">{isGenerating ? "正在為您量子合成食譜..." : "生成 AI 食譜方案"}</span>
+                    <ChefHat style={{ width: '1.1rem', height: '1.1rem' }} />
+                    <span>本地食譜推薦</span>
+                </button>
+                <button
+                    onClick={async () => {
+                        setIsGenerating(true);
+                        try {
+                            await generateAIRecipe();
+                            navigate("/recipes");
+                        } catch (e: any) {
+                            notificationService.send("生成失敗", e.message || "發生未知錯誤");
+                        } finally {
+                            setIsGenerating(false);
+                        }
+                    }}
+                    disabled={isGenerating || selectedIds.length === 0 || !llmService.hasApiKeys() || !navigator.onLine}
+                    className={`w-full ${storageTab === 'fridge' ? 'bg-primary shadow-[0_10px_30px_var(--primary-glow)]' : 'bg-blue-400 shadow-[0_10px_30px_rgba(96,165,250,0.3)]'} text-black py-4 rounded-full font-black text-[0.7rem] uppercase tracking-wider disabled:opacity-50 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2`}
+                >
+                    {isGenerating ? <Loader2 style={{ width: '1.1rem', height: '1.1rem' }} className="animate-spin" /> : <Sparkles style={{ width: '1.1rem', height: '1.1rem' }} />}
+                    <span>{!navigator.onLine ? "離線無法使用 AI" : !llmService.hasApiKeys() ? "請先設定 API Key" : "AI 食譜生成"}</span>
                 </button>
             </div>
 

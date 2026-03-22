@@ -28,13 +28,17 @@ export function CameraView({ videoRef }: CameraViewProps) {
     const [scanMode, setScanMode] = useState<"local" | "cloud">("local");
     const [currentBoxes, setCurrentBoxes] = useState<any[]>([]);
     const [modelLoaded, setModelLoaded] = useState(false);
+    const [hasApiKey, setHasApiKey] = useState(false);
     const sessionRef = useRef<any>(null);
 
     // 類別名稱對照表 (由 yoloService 統一管理)
     const CLASS_NAMES = yoloService.CLASS_NAMES;
 
-    // 初始化：檢查 yoloService 狀態
+    // 初始化：檢查 API Key + yoloService 狀態
     useEffect(() => {
+        // 用 llmService 統一判斷（自動整合環境變數與用戶自設 Key）
+        setHasApiKey(llmService.hasApiKeys());
+
         if (yoloService.isLoaded()) {
             setModelLoaded(true);
             sessionRef.current = yoloService.getSession();
@@ -61,8 +65,13 @@ export function CameraView({ videoRef }: CameraViewProps) {
         return () => window.removeEventListener('offline', handleOffline);
     }, []);
 
+    // 當用戶在設定中更新 API Key 時，llmService 已同步，這裡重新讀取狀態
+    useEffect(() => {
+        setHasApiKey(llmService.hasApiKeys());
+    }, [settings.customApiKeys]);
+
     const handleScan = async () => {
-        hapticService.medium(); // 觸感震動回饋
+        hapticService.medium();
         if (scanMode === "local") {
             await handleLocalScan();
         } else {
@@ -76,11 +85,9 @@ export function CameraView({ videoRef }: CameraViewProps) {
         setCurrentBoxes([]);
         clearTempDetections();
 
-        // 💡 注入人工延遲：確保掃描動畫能完整呈現給使用者一看 (避免運算太快直接跳過)
         await new Promise(resolve => setTimeout(resolve, 1000));
 
         try {
-            // ... (existing YOLO logic)
             const canvas = document.createElement("canvas");
             canvas.width = 640;
             canvas.height = 640;
@@ -179,11 +186,9 @@ export function CameraView({ videoRef }: CameraViewProps) {
         setCurrentBoxes([]);
         clearTempDetections();
 
-        // 💡 注入人工延遲：增加「AI 思考」感
         await new Promise(resolve => setTimeout(resolve, 1000));
 
         try {
-            // 擷取目前畫面
             const canvas = document.createElement("canvas");
             canvas.width = videoRef.current.videoWidth;
             canvas.height = videoRef.current.videoHeight;
@@ -191,16 +196,13 @@ export function CameraView({ videoRef }: CameraViewProps) {
             if (!ctx) return;
             ctx.drawImage(videoRef.current, 0, 0);
 
-            // 轉為 Base64 (JPEG)
             const base64Image = canvas.toDataURL("image/jpeg", 0.8).split(",")[1];
-
-            // 呼叫 Gemini Vision
             const results = await llmService.detectIngredientsFromImage(base64Image);
 
             if (results.length === 0) {
                 notificationService.send("掃描完成", "Gemini 未能在畫面中辨識出顯著食材。");
             } else {
-                hapticService.light(); // 輕微觸感：檢測到物體
+                hapticService.light();
                 results.forEach(item => addItem(item, "ai"));
                 notificationService.send("掃描完成", `Gemini 成功辨識 ${results.length} 項食材`);
             }
@@ -217,6 +219,29 @@ export function CameraView({ videoRef }: CameraViewProps) {
         clearTempDetections();
         setCurrentBoxes([]);
     };
+
+    // ============================================================
+    //  計算狀態徽章的顯示樣式與文字
+    // ============================================================
+    const noKey    = scanMode === "cloud" && !hasApiKey;
+    const offline  = !navigator.onLine && scanMode === "cloud";
+    const notReady = scanMode === "local" && !modelLoaded;
+
+    const badgeBorder = offline ? "border-red-500" : noKey ? "border-amber-500" : notReady ? "border-red-400" : isScanning ? "border-amber-400" : "border-primary";
+    const dotColor    = offline ? "bg-red-500 animate-pulse" : noKey ? "bg-amber-500 animate-pulse" : notReady ? "bg-red-400" : isScanning ? "bg-amber-400 animate-pulse" : "bg-primary";
+    const textColor   = offline ? "text-red-500" : noKey ? "text-amber-400" : notReady ? "text-red-400" : isScanning ? "text-amber-400" : "text-primary";
+    const badgeText   = offline  ? "偵測到離線：無法使用雲端 AI"
+                      : noKey    ? "請先至管理中心設定 API Key"
+                      : scanMode === "cloud" ? (isScanning ? "Cloud AI 串接中..." : "Gemini 視覺系統已就緒")
+                      : notReady ? "系統核心啟動中..."
+                      : isScanning ? "正在為您辨識..."
+                      : "掃描系統已就緒";
+
+    const scanDisabled = isScanning || notReady || noKey || offline;
+    const scanBtnLabel = isScanning ? "正在分析介面..."
+                       : noKey ? "請先設定 API Key"
+                       : scanMode === "cloud" ? "Gemini 深度辨識"
+                       : "開始識別";
 
     return (
         <div className="flex flex-col items-center w-full max-w-sm">
@@ -240,16 +265,15 @@ export function CameraView({ videoRef }: CameraViewProps) {
                 </div>
 
                 {/* AI Status Badge */}
-                <div className={`absolute top-16 left-1/2 transform -translate-x-1/2 z-20 bg-[#0f2e24]/80 backdrop-blur-md border ${!navigator.onLine && scanMode === "cloud" ? 'border-red-500' : !modelLoaded && scanMode === "local" ? 'border-red-400' : isScanning ? 'border-amber-400' : 'border-primary'} rounded-full px-4 py-1.5 flex items-center gap-2 shadow-[0_0_15px_rgba(0,255,136,0.3)] transition-colors duration-500`}>
-                    <div className={`w-2 h-2 rounded-full ${!navigator.onLine && scanMode === "cloud" ? 'bg-red-500 animate-pulse' : !modelLoaded && scanMode === "local" ? 'bg-red-400' : isScanning ? 'bg-amber-400 animate-pulse' : 'bg-primary'} shadow-[0_0_8px_currentColor]`} />
-                    <span className={`text-[10px] font-black tracking-widest ${!navigator.onLine && scanMode === "cloud" ? 'text-red-500' : !modelLoaded && scanMode === "local" ? 'text-red-400' : isScanning ? 'text-amber-400' : 'text-primary'} uppercase`}>
-                        {!navigator.onLine && scanMode === "cloud" ? "偵測到離線：無法使用雲端 AI" : scanMode === "cloud" ? (isScanning ? "Cloud AI 串接中..." : "Gemini 視覺系統已就緒") : (!modelLoaded ? "系統核心啟動中..." : isScanning ? "正在為您辨識..." : "掃描系統已就緒")}
+                <div className={`absolute top-16 left-1/2 transform -translate-x-1/2 z-20 bg-[#0f2e24]/80 backdrop-blur-md border ${badgeBorder} rounded-full px-4 py-1.5 flex items-center gap-2 shadow-[0_0_15px_rgba(0,255,136,0.3)] transition-colors duration-500`}>
+                    <div className={`w-2 h-2 rounded-full ${dotColor} shadow-[0_0_8px_currentColor]`} />
+                    <span className={`text-[10px] font-black tracking-widest ${textColor} uppercase`}>
+                        {badgeText}
                     </span>
                 </div>
 
-                {/* 攝影機渲染區 (Camera Viewport) */}
+                {/* 攝影機渲染區 */}
                 <div className="relative aspect-[4/5] sm:aspect-[3/4] rounded-[2.5rem] overflow-hidden bg-black border border-white/10 shadow-inner group">
-                    {/* 精英級掃描線動效 */}
                     {isScanning && scanMode === "local" && (
                         <div className="animate-scan-laser" />
                     )}
@@ -308,9 +332,8 @@ export function CameraView({ videoRef }: CameraViewProps) {
                 </div>
             )}
 
-
             <div className="w-full mt-8 space-y-4 px-2">
-                {/* 靈敏度動態調整器 (Premium Sensitivity Slider) */}
+                {/* 靈敏度動態調整器 */}
                 <div className="w-full px-4 py-4 bg-[#0f2e24]/60 backdrop-blur-2xl border border-primary/10 rounded-2xl group hover:border-primary/20 transition-all duration-500 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
                     <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2.5 text-primary/90">
@@ -355,11 +378,11 @@ export function CameraView({ videoRef }: CameraViewProps) {
 
                 <button
                     onClick={handleScan}
-                    disabled={isScanning || (scanMode === "local" && !modelLoaded)}
+                    disabled={scanDisabled}
                     className="w-full bg-primary text-background py-3 rounded-2xl font-black text-base flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-[0.98] shadow-[0_8px_30px_var(--primary-glow)] disabled:opacity-50"
                 >
                     {isScanning ? <Loader2 size={24} className="animate-spin" /> : scanMode === "cloud" ? <Sparkles size={24} strokeWidth={3} /> : <Camera size={24} strokeWidth={3} />}
-                    <span className="truncate">{isScanning ? "正在分析介面..." : scanMode === "cloud" ? "Gemini 深度辨識" : "開始識別"}</span>
+                    <span className="truncate">{scanBtnLabel}</span>
                 </button>
             </div>
         </div>

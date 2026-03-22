@@ -4,6 +4,7 @@ import { ChevronLeft, Sparkles, ChefHat } from "lucide-react";
 import { useIngredients } from "../services/IngredientContext";
 import { llmService } from "../services/llmService";
 import { getRecommendedRecipes } from "../data/recipes";
+import { notificationService } from "../services/notificationService";
 import { RecipeCard } from "../components/recipes/RecipeCard";
 import { IngredientCloud } from "../components/recipes/IngredientCloud";
 
@@ -12,26 +13,49 @@ export function Recipes() {
     const { scannedItems, recommendedRecipes, setRecipes } = useIngredients();
     const [hasAttempted, setHasAttempted] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const [isAIGenerating, setIsAIGenerating] = useState(false);
+    const [displayedRecipes, setDisplayedRecipes] = useState<any[]>([]);
+
+    const refreshRecipes = () => {
+        if (recommendedRecipes.length === 0) return;
+        // Shuffle and take top 4
+        const shuffled = [...recommendedRecipes].sort(() => 0.5 - Math.random());
+        setDisplayedRecipes(shuffled.slice(0, 4));
+    };
+
+    const generateAI = async () => {
+        setIsAIGenerating(true);
+        try {
+            const selectedIngredients = scannedItems.map(i => i.name);
+            const recipes = await llmService.generateRecipes({ ingredients: selectedIngredients });
+            setRecipes(recipes);
+            setDisplayedRecipes(recipes);
+            notificationService.send("AI 運算完成", "已根據現有食材產生全新創意食譜！");
+        } catch (e: any) {
+            notificationService.send("生成失敗", "無法連結至神經網路 (請檢查網路或 API Key)");
+        } finally {
+            setIsAIGenerating(false);
+        }
+    };
 
     useEffect(() => {
+        // Only auto-fetch local recipes if empty and there are items
         if (scannedItems.length > 0 && recommendedRecipes.length === 0 && !hasAttempted) {
-            const fetchRecipes = async () => {
+            const fetchLocal = async () => {
                 setIsLoading(true);
                 setHasAttempted(true);
-                try {
-                    const res = await llmService.generateRecipes({ ingredients: scannedItems.map(i => i.name) });
-                    setRecipes(res);
-                } catch (error) {
-                    setRecipes(getRecommendedRecipes(scannedItems)); 
-                } finally { 
-                    setIsLoading(false); 
-                }
+                const res = getRecommendedRecipes(scannedItems);
+                setRecipes(res);
+                setIsLoading(false);
             };
-            fetchRecipes();
-        } else if (recommendedRecipes.length > 0 || scannedItems.length === 0 || hasAttempted) {
+            fetchLocal();
+        } else {
             setIsLoading(false);
+            if (displayedRecipes.length === 0 && recommendedRecipes.length > 0) {
+                refreshRecipes();
+            }
         }
-    }, [scannedItems, recommendedRecipes, setRecipes, hasAttempted]);
+    }, [scannedItems, recommendedRecipes, setRecipes, hasAttempted, displayedRecipes.length]);
 
     return (
         <div className="pb-28 pt-6 relative">
@@ -58,15 +82,34 @@ export function Recipes() {
                             <p className="text-gray-500 text-[8px] font-bold uppercase">正在分析口味分佈</p>
                         </div>
                     </div>
-                ) : recommendedRecipes.length > 0 ? (
-                    <div className="space-y-4">
+                ) : displayedRecipes.length > 0 ? (
+                    <div className="space-y-6">
+                        <div className="flex items-center justify-between px-2">
+                            <h2 className="text-white font-black text-sm uppercase tracking-widest">精選推薦方案</h2>
+                            <div className="flex items-center gap-2">
+                                <button 
+                                    onClick={refreshRecipes}
+                                    className="flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-white font-black text-[9px] uppercase hover:bg-white/10 transition-all active:scale-95"
+                                >
+                                    本地重抽選
+                                </button>
+                                <button 
+                                    onClick={generateAI}
+                                    disabled={isAIGenerating || !llmService.hasApiKeys() || !navigator.onLine}
+                                    className={`flex items-center gap-2 px-3 py-1.5 ${isAIGenerating || !llmService.hasApiKeys() || !navigator.onLine ? 'bg-primary/5 text-primary/50 cursor-not-allowed' : 'bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20'} rounded-full font-black text-[9px] uppercase transition-all active:scale-95`}
+                                >
+                                    <Sparkles size={12} className={isAIGenerating ? "animate-spin" : ""} />
+                                    {!navigator.onLine ? "離線模式" : !llmService.hasApiKeys() ? "未配置 Token" : isAIGenerating ? "合成中..." : "AI 全新創意"}
+                                </button>
+                            </div>
+                        </div>
                         <div className="grid grid-cols-2 gap-3">
-                            {recommendedRecipes.map((r) => (
+                            {displayedRecipes.map((r) => (
                                 <RecipeCard 
                                     key={r.id} 
                                     recipe={r} 
                                     onClick={() => navigate(`/recipe/${r.id}`)} 
-                                    getCategoryLabel={(c) => c === "vegetable" ? "蔬菜" : c === "fruit" ? "水果" : c === "meat" ? "肉類" : "綜合"} 
+                                    getCategoryLabel={(c) => c === "vegetable" ? "蔬菜" : c === "fruit" ? "水果" : c === "meat" ? "肉類" : c === "seafood" ? "海鮮" : "綜合"} 
                                 />
                             ))}
                         </div>

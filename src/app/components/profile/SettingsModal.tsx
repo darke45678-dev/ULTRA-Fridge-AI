@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Settings, Sparkles, ChefHat, Palette, Bell, Moon, AlertTriangle, Loader2, Package, RefreshCw, LogOut, ChevronRight } from "lucide-react";
+import { X, Settings, Sparkles, ChefHat, Bell, Moon, AlertTriangle, Loader2, Package, RefreshCw, LogOut, ChevronRight } from "lucide-react";
 import { llmService } from "../../services/llmService";
 import { notificationService } from "../../services/notificationService";
 
@@ -26,7 +26,7 @@ export function SettingsModal({
     const titles: any = {
         api: "神經節點配置",
         dietary: "飲食偏好",
-        theme: "外觀風格",
+        theme: "深色模式設定",
         display: "介面縮放",
         system: "通知與設定",
         data: "數據與隱私管理"
@@ -166,23 +166,10 @@ export function SettingsModal({
 
                     {type === 'theme' && (
                         <div className="space-y-6">
-                            <div className="grid grid-cols-3 gap-3">
-                                {['#00ff88', '#60a5fa', '#f87171', '#fbbf24', '#c084fc', '#ffffff'].map(c => (
-                                    <button 
-                                        key={c} 
-                                        onClick={() => updateSettings({ themeColor: c })}
-                                        className="group relative aspect-square rounded-2xl border border-white/10 transition-all flex items-center justify-center overflow-hidden active:scale-90 shadow-xl"
-                                        style={{ backgroundColor: `${c}10` }}
-                                    >
-                                        <div className="w-6 h-6 rounded-full border-2 border-white/20 relative z-10 shadow-lg transition-transform group-hover:scale-110" style={{ backgroundColor: c }} />
-                                        {settings?.themeColor === c && <div className="absolute inset-0 bg-white/10 animate-pulse" />}
-                                    </button>
-                                ))}
-                            </div>
                             <div className="bg-black/40 rounded-3xl p-6 border border-white/10 flex items-center justify-between">
                                 <div>
-                                    <div className="text-xs font-black text-white uppercase tracking-widest">深色模式動態切換</div>
-                                    <div className="text-[8px] font-bold text-gray-500 uppercase mt-1">Smart Atmosphere Sync</div>
+                                    <div className="text-xs font-black text-white uppercase tracking-widest">深色模式切換</div>
+                                    <div className="text-[8px] font-bold text-gray-500 uppercase mt-1">Dark / Light Mode</div>
                                 </div>
                                 <button onClick={() => updateSettings({ darkMode: !settings.darkMode })} className={`w-14 h-8 rounded-full relative p-1 transition-all ${settings.darkMode ? 'bg-primary' : 'bg-gray-700'}`}>
                                     <div className={`w-6 h-6 bg-background rounded-full flex items-center justify-center shadow-lg transition-all ${settings.darkMode ? 'translate-x-6' : 'translate-x-0'}`}><Moon size={12} className={settings.darkMode ? "text-primary" : "text-gray-400"} /></div>

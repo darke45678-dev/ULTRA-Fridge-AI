@@ -37,5 +37,14 @@ models/
 *.pt
 .venv/
 *.log
-*.txt
+
+# Temp scripts
+*.py
+tmp_*.py
+
+# iOS / Capacitor build output
+/ios/App/App/public
+/android
+
+# Environment backups
 .env.bak
