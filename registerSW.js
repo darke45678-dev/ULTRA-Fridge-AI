@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/ULTRA-Fridge-AI/sw.js', { scope: '/ULTRA-Fridge-AI/' })})}
